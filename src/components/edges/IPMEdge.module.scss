@@ -1,0 +1,16 @@
+@keyframes edgeDraw {
+  from {
+    stroke-dasharray: 300;
+    stroke-dashoffset: 300;
+    opacity: 0;
+  }
+  to {
+    stroke-dasharray: 300;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.edgeNew {
+  animation: edgeDraw 220ms ease-out forwards;
+}

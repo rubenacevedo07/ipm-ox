@@ -1,0 +1,140 @@
+.panel {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 280px;
+  height: 100vh;
+  background: #0F1419;
+  border-left: 1px solid #1E293B;
+  border-top: 2px solid rgba(0, 229, 255, 0.2);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  z-index: 10;
+  transform: translateX(280px);
+  transition: transform 150ms ease-in;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  &.open {
+    transform: translateX(0);
+    transition: transform 200ms ease-out;
+  }
+}
+
+.panelLeft {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 280px;
+  height: 100vh;
+  background: #0F1419;
+  border-right: 1px solid #1E293B;
+  border-top: 2px solid rgba(255, 90, 0, 0.2);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  z-index: 10;
+  transform: translateX(-280px);
+  transition: transform 150ms ease-in;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  &.open {
+    transform: translateX(0);
+    transition: transform 200ms ease-out;
+  }
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: #64748B;
+  font-size: 20px;
+  cursor: pointer;
+  transition: color 150ms ease;
+  line-height: 1;
+  padding: 0;
+  z-index: 2;
+
+  &:hover {
+    color: #FFFFFF;
+  }
+}
+
+.body {
+  padding: 48px 24px 24px;
+}
+
+.name {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  color: #FFFFFF;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #94A3B8;
+  margin-top: 2px;
+  line-height: 1.5;
+}
+
+.divider {
+  height: 1px;
+  background: #1E293B;
+  margin: 24px 0;
+}
+
+.sectionLabel {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748B;
+  margin-bottom: 8px;
+}
+
+.score {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 32px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 20px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.archetypeBadge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #00e5ff;
+  background: rgba(0, 229, 255, 0.1);
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  border-radius: 6px;
+  padding: 6px 12px;
+  margin-bottom: 20px;
+}
+
+.bio {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: #94A3B8;
+  line-height: 1.65;
+}

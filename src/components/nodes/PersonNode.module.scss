@@ -1,0 +1,127 @@
+@keyframes nodeClick {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes nodePulse {
+  0%   { transform: scale(1); opacity: 0.95; }
+  50%  { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.95; }
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 120ms ease-out, filter 120ms ease-out;
+  transform-origin: center;
+  animation: nodePulse 1.2s ease-out 2;
+  animation-delay: 0.2s;
+  animation-fill-mode: backwards;
+
+  &:hover {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.5));
+  }
+
+  &.focused {
+    animation: nodeClick 150ms ease-out;
+    filter: drop-shadow(0 0 12px rgba(255, 107, 53, 0.75));
+  }
+}
+
+// User node (circular) styles
+.node {
+  position: relative;
+  overflow: visible;
+}
+
+.svg {
+  display: block;
+}
+
+.userBadge {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #040810;
+  background: #00e5ff;
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  border-radius: 3px;
+  padding: 2px 6px;
+  line-height: 1.4;
+  z-index: 2;
+  box-shadow: 0 0 6px rgba(0, 229, 255, 0.4);
+}
+
+.label {
+  margin-top: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #e8edf5;
+  white-space: nowrap;
+  text-align: center;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// Card layout for person nodes
+.nodeCard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(10, 22, 40, 0.9);
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+
+  &:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.2);
+  }
+}
+
+.nodeThumb {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: rgba(0, 229, 255, 0.1);
+  border: 1px solid rgba(0, 229, 255, 0.25);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: #00e5ff;
+  flex-shrink: 0;
+}
+
+.nodeText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nodeName {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #e8edf5;
+  white-space: nowrap;
+}
+
+.nodeSub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #5a7a9a;
+  white-space: nowrap;
+}
